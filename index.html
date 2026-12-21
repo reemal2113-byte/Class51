@@ -57,6 +57,12 @@ p{margin:0}
 :focus-visible{outline:4px solid var(--violet);outline-offset:3px}
 .center{text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
 
+.brand{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:center;text-align:center;background:var(--ink);color:#fff;border:3px solid var(--ink);border-radius:18px;padding:6px 16px;box-shadow:0 5px 0 rgba(31,42,90,.35);font-family:var(--font-display);font-size:1.05rem;line-height:1.35}
+.brand b{font-weight:800}
+.brand .dot{width:8px;height:8px;border-radius:50%;background:var(--sun);flex:none}
+.credits{display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:center;text-align:center;background:rgba(255,255,255,.92);border:3px solid var(--ink);border-radius:18px;padding:8px 16px;font-weight:700;font-size:.95rem}
+.credits b{font-weight:800;color:var(--violet)}
+@media (max-width:480px){.brand .dot{display:none}.brand{flex-direction:column;gap:0}}
 /* start */
 .logo{width:120px;height:120px}
 .rounds{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;margin-block:4px}
@@ -151,12 +157,14 @@ p{margin:0}
 <canvas id="cf" aria-hidden="true"></canvas>
 
 <main class="app">
+  <header class="brand"><b>أكاديمية طويق</b><span class="dot" aria-hidden="true"></span><b>مدرسة الموهوبات التقنية الثانوية</b></header>
   <div class="hud" id="hud" hidden>
     <div class="pill score">⭐ <span id="sc">0</span> <small>نقطة</small></div>
     <div class="pill streak" id="stk">🔥 <span id="sk">0</span> <small>متتالية</small></div>
     <button class="pill snd" id="snd" type="button" aria-label="الصوت">🔊</button>
   </div>
   <section id="view"></section>
+  <footer class="credits"><div>🎨 تصميم المعلمة: <b>ريمال محمد الحربي</b></div><div>🏫 مديرة المدرسة: <b>عفاف العنزي</b></div></footer>
 </main>
 
 <script>
